@@ -579,7 +579,7 @@ class PRODINFOEditorDialog(tk.Toplevel):
             pick_btn.grid(row=idx, column=3, pady=3)
             
             # Bind color entry changes
-            self.color_vars[color_key].trace("w", lambda *args, key=color_key: self._update_color_preview(key))
+            self.color_vars[color_key].trace_add("write", lambda *args, key=color_key: self._update_color_preview(key))
 
         # Verification section
         verify_frame = ttk.LabelFrame(main_frame, text="File Integrity", padding="10")
